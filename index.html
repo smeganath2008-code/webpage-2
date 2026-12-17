@@ -1,168 +1,137 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MG Mobiles</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#080d1b;--card:#111a2e;--text:#f8fafc;--muted:#94a3b8;--blue:#4385ff;--line:#8884}
-body.light{--bg:#f4f7fc;--card:#fff;--text:#101827;--muted:#56647a}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:Inter,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 15px}
-button{cursor:pointer;transition:.3s}
-header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:16px 8%;border-bottom:1px solid var(--line);animation:drop .7s}
-.logo{font-size:23px;font-weight:800}
-.logo b,h1 span,h2 span{color:var(--blue)}
-nav{display:flex;gap:24px;color:var(--muted);font-size:14px}
-section{padding:80px 8%}
-.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center;background:radial-gradient(circle at 80% 40%,#2876ff55,transparent 45%)}
-h1{font-size:clamp(40px,6vw,68px);line-height:1.1;margin-bottom:24px;animation:left 1s}
-h1 span{background:linear-gradient(90deg,#4385ff,#a66bff,#35d6ed,#4385ff);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
-h2{font-size:34px;margin-bottom:14px}
-p{color:var(--muted);line-height:1.7;margin-bottom:24px}
-.btn{display:inline-block;background:linear-gradient(120deg,#3478f6,#65a5ff);color:#fff;border:0;border-radius:10px;padding:14px 24px;font-weight:600;transition:.3s}
-.btn:hover{translate:0 -5px;box-shadow:0 10px 30px #3478f677}
-.photo{width:min(100%,320px);height:400px;object-fit:cover;border-radius:30px;justify-self:center;animation:float 2.5s ease-in-out infinite alternate}
-.filters{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
-.filters input{flex:1;min-width:200px}
-#productGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;transition:.4s}
-.card:hover{translate:0 -10px;box-shadow:0 15px 40px #2563eb66;border-color:var(--blue)}
-.card div{overflow:hidden;border-radius:12px;background:#fff}
-.card img{display:block;width:100%;height:210px;object-fit:contain;padding:10px;transition:.5s}
-.card:hover img{scale:1.1}
-.card h3{font-size:16px;margin:8px 0}
-.card small{display:block;color:var(--blue);margin-top:14px}
-.price{font-size:19px;font-weight:800;margin-bottom:12px}
-.card button{width:100%;background:#2563eb;color:#fff;border:0}
-.card button:active{scale:.93}
-.center{text-align:center}
-#cart{position:fixed;inset:0 0 0 auto;width:min(400px,100%);z-index:9;background:var(--card);padding:25px;overflow:auto;translate:105% 0;visibility:hidden;transition:.4s}
-#cart.open{translate:0 0;visibility:visible;box-shadow:-10px 0 40px #0008}
-.row{display:flex;justify-content:space-between;align-items:center;margin:16px 0;gap:10px}
-footer{padding:28px 8%;border-top:1px solid var(--line);text-align:center;color:var(--muted)}
-@supports (animation-timeline:view()){.card,h2{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}
-@keyframes drop{from{translate:0 -100%}}
-@keyframes left{from{opacity:0;translate:-60px 0}}
-@keyframes shine{to{background-position:300% 0}}
-@keyframes float{to{translate:0 -18px}}
-@keyframes rise{from{opacity:0;transform:translateY(60px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG MOBILES | Premium Store</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
-<header>
-  <a href="#home" class="logo">MG<b>.</b>MOBILES</a>
-  <nav><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-  <div>
-    <button id="themeBtn" aria-label="Change theme">☀️</button>
-    <button id="cartBtn">🛒 Cart <span id="cartCount" style="display:inline-block">0</span></button>
-  </div>
-</header>
 
-<section class="hero" id="home">
-  <div>
-    <h1>Upgrade Your<br><span>Digital Lifestyle.</span></h1>
-    <p>Discover premium smartphones with powerful performance, stunning cameras and incredible technology.</p>
-    <a class="btn" href="#products">Explore Collection ↗</a>
-  </div>
-  <img class="photo" src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=700" alt="Smartphone with earbuds">
-</section>
+    <header class="navbar">
+        <a href="#" class="logo">MG<span>.</span>MOBILES</a>
 
-<section id="products">
-  <h2>Explore Our <span>Products.</span></h2>
-  <p>Find the perfect smartphone for your lifestyle.</p>
-  <div class="filters">
-    <input id="search" type="search" placeholder="🔍 Search your favourite mobile..." aria-label="Search">
-    <select id="brand" aria-label="Brand"><option value="All">All Brands</option><option>Apple</option><option>Samsung</option><option>OnePlus</option><option>Google</option></select>
-  </div>
-  <div id="productGrid"></div>
-</section>
+        <nav id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
 
-<section id="about" class="center">
-  <h2>Technology. <span>Trust. Experience.</span></h2>
-  <p>We bring together modern technology and a premium shopping experience.</p>
-</section>
+        <div class="nav-actions">
+            <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">☀️</button>
+            <button class="cart-btn" id="cartBtn">
+                🛒 Cart <span id="cartCount">0</span>
+            </button>
+            <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        </div>
+    </header>
 
-<section id="contact" class="center">
-  <h2>Let’s Talk <span>Technology.</span></h2>
-  <p>Have a question? We would love to hear from you.</p>
-  <a class="btn" href="mailto:yourname@example.com">Contact Us ↗</a>
-</section>
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="tag">✦ THE FUTURE IS HERE</span>
+                <h1>Upgrade Your<br><span>Digital Lifestyle.</span></h1>
+                <p>Discover premium smartphones with powerful performance, stunning cameras and incredible technology.</p>
+                <a href="#products" class="primary-btn">Explore Collection ↗</a>
 
-<footer>© 2026 MG MOBILES. All Rights Reserved.</footer>
+                <div class="hero-stats">
+                    <div><strong>50+</strong><small>Products</small></div>
+                    <div><strong>1000+</strong><small>Happy Customers</small></div>
+                    <div><strong>24/7</strong><small>Support</small></div>
+                </div>
+            </div>
 
-<aside id="cart">
-  <div class="row"><h2>Shopping Cart</h2><button id="closeCart" aria-label="Close cart">✕</button></div>
-  <div id="items"></div>
-  <h3 id="total"></h3>
-  <div class="row"><button class="btn" id="checkout">Checkout</button></div>
-</aside>
+            <div class="hero-image">
+                <div class="glow"></div>
+                <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=900" alt="Premium smartphone">
+                <div class="floating-card">
+                    <span>⭐ PREMIUM COLLECTION</span>
+                    <h3>Power Meets Style.</h3>
+                    <p>Experience the difference.</p>
+                </div>
+            </div>
+        </section>
 
-<script>
-const products = [
-  ["iPhone 16 Pro Max","Apple",129900,"1592899677977-9c10ca588bbd"],
-  ["Samsung Galaxy S25","Samsung",89999,"1610945265064-0e34e5519bbf"],
-  ["OnePlus 13","OnePlus",69999,"1511707171634-5f897ff02aa9"],
-  ["Google Pixel 9 Pro","Google",99999,"1598327105666-5b89351aff97"],
-  ["iPhone 15","Apple",59900,"1591337676887-a217a6970a8a"],
-  ["Samsung Galaxy S24","Samsung",74999,"1610945265064-0e34e5519bbf"],
-  ["OnePlus 12","OnePlus",54999,"1605236453806-6ff36851218e"],
-  ["Google Pixel 8","Google",49999,"1598327106026-d9521da673d1"]
-];
-const $ = id => document.getElementById(id);
-const rs = n => "₹" + n.toLocaleString("en-IN");
-const cart = {};
+        <section class="benefits">
+            <div>🚚 <span>Fast Delivery</span></div>
+            <div>🛡️ <span>Trusted Products</span></div>
+            <div>💳 <span>Secure Shopping</span></div>
+            <div>🎧 <span>Customer Support</span></div>
+        </section>
 
-function show() {
-  const q = $("search").value.toLowerCase();
-  const b = $("brand").value;
-  $("productGrid").innerHTML = products.map(([name, brand, price, img], i) =>
-    (b !== "All" && b !== brand) || !(name + brand).toLowerCase().includes(q) ? "" :
-    `<article class="card"><div><img src="https://images.unsplash.com/photo-${img}?w=500" alt="${name}"></div>
-     <small>${brand}</small><h3>${name}</h3><p class="price">${rs(price)}</p>
-     <button data-add="${i}">+ Add to Cart</button></article>`
-  ).join("") || "<p>No products found!</p>";
-}
+        <section class="products-section" id="products">
+            <div class="section-heading">
+                <div>
+                    <span class="tag">OUR COLLECTION</span>
+                    <h2>Explore Our <span>Products.</span></h2>
+                    <p>Find the perfect smartphone for your lifestyle.</p>
+                </div>
+            </div>
 
-function update() {
-  let count = 0, total = 0, html = "";
-  for (const i in cart) {
-    const [name, , price] = products[i];
-    count += cart[i];
-    total += price * cart[i];
-    html += `<div class="row"><span>${name} × ${cart[i]}</span><button data-remove="${i}">Remove</button></div>`;
-  }
-  $("cartCount").textContent = count;
-  $("items").innerHTML = html || "<p>Your cart is empty!</p>";
-  $("total").textContent = "Total: " + rs(total);
-}
+            <div class="filter-bar">
+                <input type="search" id="searchInput" placeholder="🔍 Search your favourite mobile...">
 
-document.addEventListener("click", e => {
-  const btn = e.target.closest("button");
-  if (!btn) return;
-  const { add, remove } = btn.dataset;
-  if (add !== undefined) {
-    cart[add] = (cart[add] || 0) + 1;
-    update();
-    $("cartCount").animate([{ scale: 1 }, { scale: 2 }, { scale: 1 }], 400);
-  }
-  if (remove !== undefined) { delete cart[remove]; update(); }
-});
-$("search").oninput = show;
-$("brand").onchange = show;
-$("cartBtn").onclick = () => $("cart").classList.add("open");
-$("closeCart").onclick = () => $("cart").classList.remove("open");
-$("themeBtn").onclick = () => {
-  $("themeBtn").textContent = document.body.classList.toggle("light") ? "🌙" : "☀️";
-};
-$("checkout").onclick = () => alert("Demo checkout! Online payment is not connected yet.");
-show();
-update();
-</script>
+                <select id="categoryFilter">
+                    <option value="All">All Brands</option>
+                    <option value="Apple">Apple</option>
+                    <option value="Samsung">Samsung</option>
+                    <option value="OnePlus">OnePlus</option>
+                    <option value="Google">Google</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <section class="about-section" id="about">
+            <div>
+                <span class="tag">WHY MG MOBILES?</span>
+                <h2>Technology.<br><span>Trust. Experience.</span></h2>
+                <p>We bring together modern technology and a premium shopping experience. Discover smartphones that match your needs and lifestyle.</p>
+                <a href="#products" class="primary-btn">Shop Now ↗</a>
+            </div>
+            <div class="about-box">
+                <div class="about-icon">📱</div>
+                <h3>Your Tech Destination</h3>
+                <p>Explore the latest smartphone collection in one place.</p>
+            </div>
+        </section>
+
+        <section class="contact-section" id="contact">
+            <span class="tag">GET IN TOUCH</span>
+            <h2>Let's Talk <span>Technology.</span></h2>
+            <p>Have a question? We would love to hear from you.</p>
+            <a href="mailto:mgmobiles@example.com" class="primary-btn">Contact Us ↗</a>
+        </section>
+    </main>
+
+    <footer>
+        <a href="#" class="logo">MG<span>.</span>MOBILES</a>
+        <p>© 2026 MG MOBILES. All Rights Reserved.</p>
+        <a href="#home">Back to Top ↑</a>
+    </footer>
+
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h2>Shopping Cart 🛒</h2>
+                <button id="closeCart">✕</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-footer">
+                <h3>Total: <span id="cartTotal">₹0</span></h3>
+                <button class="primary-btn checkout-btn" id="checkoutBtn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
 </body>
 </html>
