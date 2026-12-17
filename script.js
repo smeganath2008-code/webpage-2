@@ -1,4 +1,10 @@
 
+// ===================================
+// MG MOBILES - PREMIUM JAVASCRIPT
+// ===================================
+
+// PRODUCT DETAILS
+
 const products = [
     {
         id: 1,
@@ -58,6 +64,9 @@ const products = [
     }
 ];
 
+
+// VARIABLES
+
 let cart = [];
 
 const productGrid = document.getElementById("productGrid");
@@ -67,23 +76,37 @@ const cartTotal = document.getElementById("cartTotal");
 const cartOverlay = document.getElementById("cartOverlay");
 const toast = document.getElementById("toast");
 
-// Display Products
+
+// DISPLAY PRODUCTS
+
 function displayProducts(items) {
+
     productGrid.innerHTML = "";
 
     if (items.length === 0) {
-        productGrid.innerHTML = "<p>No products found!</p>";
+        productGrid.innerHTML = `
+            <p style="color:var(--muted);padding:20px">
+                No products found!
+            </p>
+        `;
         return;
     }
 
     items.forEach(product => {
+
         productGrid.innerHTML += `
             <div class="product-card">
-                <img src="${product.image}"
-                     alt="${product.name}"
-                     loading="lazy">
 
-                <span class="brand">${product.brand}</span>
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                >
+
+                <span class="brand">
+                    ${product.brand}
+                </span>
 
                 <h3>${product.name}</h3>
 
@@ -91,88 +114,136 @@ function displayProducts(items) {
                     ₹${product.price.toLocaleString("en-IN")}
                 </p>
 
-                <button class="add-btn"
-                    onclick="addToCart(${product.id})">
+                <button
+                    class="add-btn"
+                    onclick="addToCart(${product.id})"
+                >
                     + Add to Cart
                 </button>
+
             </div>
         `;
+
     });
+
 }
 
-// Add to Cart
+
+// ADD TO CART
+
 function addToCart(id) {
+
     const product = products.find(p => p.id === id);
+
     const existing = cart.find(item => item.id === id);
 
     if (existing) {
+
         existing.quantity++;
+
     } else {
+
         cart.push({
             ...product,
             quantity: 1
         });
+
     }
 
     updateCart();
-    showToast("Product added to cart!");
+
+    showToast("Product added to cart! 🛒");
+
 }
 
-// Update Cart
+
+// UPDATE CART
+
 function updateCart() {
+
     const count = cart.reduce(
-        (sum, item) => sum + item.quantity, 0
+        (sum, item) => sum + item.quantity,
+        0
     );
 
     cartCount.textContent = count;
+
     cartItems.innerHTML = "";
 
     if (cart.length === 0) {
-        cartItems.innerHTML =
-            "<p style='padding:25px 0;color:gray'>Your cart is empty!</p>";
+
+        cartItems.innerHTML = `
+            <p style="padding:25px 0;color:var(--muted)">
+                Your cart is empty!
+            </p>
+        `;
+
     }
 
     let total = 0;
 
     cart.forEach(item => {
+
         total += item.price * item.quantity;
 
         cartItems.innerHTML += `
+
             <div class="cart-item">
+
                 <div>
+
                     <strong>${item.name}</strong>
-                    <p>₹${item.price.toLocaleString("en-IN")}
-                    × ${item.quantity}</p>
+
+                    <p>
+                        ₹${item.price.toLocaleString("en-IN")}
+                        × ${item.quantity}
+                    </p>
+
                 </div>
 
-                <button class="remove-btn"
-                    onclick="removeFromCart(${item.id})">
+                <button
+                    class="remove-btn"
+                    onclick="removeFromCart(${item.id})"
+                >
                     Remove
                 </button>
+
             </div>
+
         `;
+
     });
 
     cartTotal.textContent =
         "₹" + total.toLocaleString("en-IN");
+
 }
 
-// Remove Product
+
+// REMOVE PRODUCT
+
 function removeFromCart(id) {
+
     cart = cart.filter(item => item.id !== id);
+
     updateCart();
+
     showToast("Product removed!");
+
 }
 
-// Search Products
+
+// SEARCH AND FILTER
+
 document.getElementById("searchInput")
 .addEventListener("input", filterProducts);
 
-// Category Filter
 document.getElementById("categoryFilter")
 .addEventListener("change", filterProducts);
 
+
 function filterProducts() {
+
     const search = document.getElementById("searchInput")
         .value.toLowerCase();
 
@@ -180,95 +251,189 @@ function filterProducts() {
         .value;
 
     const filtered = products.filter(product => {
+
         const matchesSearch =
             product.name.toLowerCase().includes(search) ||
             product.brand.toLowerCase().includes(search);
 
         const matchesCategory =
-            category === "All" || product.brand === category;
+            category === "All" ||
+            product.brand === category;
 
         return matchesSearch && matchesCategory;
+
     });
 
     displayProducts(filtered);
+
 }
 
-// Open Cart
+
+// OPEN CART
+
 document.getElementById("cartBtn")
 .addEventListener("click", () => {
+
     cartOverlay.classList.add("active");
+
 });
 
-// Close Cart
-document.getElementById("closeCart")
-.addEventListener("click", () => {
+
+// CLOSE CART
+
+function closeCart() {
+
     cartOverlay.classList.remove("active");
-});
 
-// Close by Clicking Outside
+}
+
+document.getElementById("closeCart")
+.addEventListener("click", closeCart);
+
+
+// CLICK OUTSIDE TO CLOSE CART
+
 cartOverlay.addEventListener("click", event => {
+
     if (event.target === cartOverlay) {
-        cartOverlay.classList.remove("active");
+        closeCart();
     }
+
 });
 
-// Theme Toggle
+
+// ESCAPE KEY
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeCart();
+    }
+
+});
+
+
+// THEME TOGGLE
+
 document.getElementById("themeBtn")
 .addEventListener("click", () => {
+
     document.body.classList.toggle("light");
 
-    const isLight = document.body.classList.contains("light");
+    const isLight =
+        document.body.classList.contains("light");
 
     document.getElementById("themeBtn").textContent =
         isLight ? "🌙" : "☀️";
+
 });
 
-// Mobile Menu
+
+// MOBILE MENU
+
 document.getElementById("menuBtn")
 .addEventListener("click", () => {
+
     document.getElementById("navLinks")
         .classList.toggle("open");
+
 });
 
-// Close Mobile Menu on Link Click
-document.querySelectorAll("#navLinks a").forEach(link => {
+
+// CLOSE MOBILE MENU
+
+document.querySelectorAll("#navLinks a")
+.forEach(link => {
+
     link.addEventListener("click", () => {
+
         document.getElementById("navLinks")
             .classList.remove("open");
+
     });
+
 });
 
-// Toast Message
+
+// TOAST MESSAGE
+
+let toastTimer;
+
 function showToast(message) {
+
     toast.textContent = message;
+
     toast.classList.add("show");
 
-    setTimeout(() => {
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(() => {
+
         toast.classList.remove("show");
+
     }, 2500);
+
 }
 
-// Demo Checkout
+
+// DEMO CHECKOUT
+
 document.getElementById("checkoutBtn")
 .addEventListener("click", () => {
+
     if (cart.length === 0) {
+
         showToast("Your cart is empty!");
+
         return;
+
     }
 
-    alert("Demo checkout! Online payment is not connected yet.");
+    alert(
+        "Demo checkout! Online payment is not connected yet."
+    );
+
 });
 
-// CURSOR GLOW EFFECT
+
+// SMOOTH CURSOR GLOW
+
 const cursorGlow = document.getElementById("cursorGlow");
 
 if (cursorGlow) {
-    document.addEventListener("mousemove", function(event) {
-        cursorGlow.style.left = event.clientX + "px";
-        cursorGlow.style.top = event.clientY + "px";
+
+    let mouseX = 0;
+    let mouseY = 0;
+
+    let glowX = 0;
+    let glowY = 0;
+
+    document.addEventListener("mousemove", event => {
+
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+
     });
+
+    function animateGlow() {
+
+        glowX += (mouseX - glowX) * 0.12;
+        glowY += (mouseY - glowY) * 0.12;
+
+        cursorGlow.style.left = glowX + "px";
+        cursorGlow.style.top = glowY + "px";
+
+        requestAnimationFrame(animateGlow);
+
+    }
+
+    animateGlow();
+
 }
 
-// Initial Display
+
+// INITIAL DISPLAY
+
 displayProducts(products);
+
 updateCart();
