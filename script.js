@@ -1,26 +1,4 @@
-.cursor-glow {
-    position: fixed;
-    width: 280px;
-    height: 280px;
-    border-radius: 50%;
-    background: radial-gradient(
-        circle,
-        rgba(37, 99, 235, 0.20) 0%,
-        rgba(37, 99, 235, 0.08) 40%,
-        transparent 70%
-    );
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    z-index: 9999;
-    left: 0;
-    top: 0;
-}
 
-@media (hover: none) {
-    .cursor-glow {
-        display: none;
-    }
-}
 const products = [
     {
         id: 1,
@@ -94,8 +72,7 @@ function displayProducts(items) {
     productGrid.innerHTML = "";
 
     if (items.length === 0) {
-        productGrid.innerHTML =
-            "<p>No products found!</p>";
+        productGrid.innerHTML = "<p>No products found!</p>";
         return;
     }
 
@@ -126,7 +103,6 @@ function displayProducts(items) {
 // Add to Cart
 function addToCart(id) {
     const product = products.find(p => p.id === id);
-
     const existing = cart.find(item => item.id === id);
 
     if (existing) {
@@ -149,7 +125,6 @@ function updateCart() {
     );
 
     cartCount.textContent = count;
-
     cartItems.innerHTML = "";
 
     if (cart.length === 0) {
@@ -230,7 +205,7 @@ document.getElementById("closeCart")
     cartOverlay.classList.remove("active");
 });
 
-// Close by clicking outside
+// Close by Clicking Outside
 cartOverlay.addEventListener("click", event => {
     if (event.target === cartOverlay) {
         cartOverlay.classList.remove("active");
@@ -283,6 +258,16 @@ document.getElementById("checkoutBtn")
 
     alert("Demo checkout! Online payment is not connected yet.");
 });
+
+// CURSOR GLOW EFFECT
+const cursorGlow = document.getElementById("cursorGlow");
+
+if (cursorGlow) {
+    document.addEventListener("mousemove", function(event) {
+        cursorGlow.style.left = event.clientX + "px";
+        cursorGlow.style.top = event.clientY + "px";
+    });
+}
 
 // Initial Display
 displayProducts(products);
