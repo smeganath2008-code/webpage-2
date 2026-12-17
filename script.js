@@ -1,4 +1,26 @@
+.cursor-glow {
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(37, 99, 235, 0.20) 0%,
+        rgba(37, 99, 235, 0.08) 40%,
+        transparent 70%
+    );
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    left: 0;
+    top: 0;
+}
 
+@media (hover: none) {
+    .cursor-glow {
+        display: none;
+    }
+}
 const products = [
     {
         id: 1,
