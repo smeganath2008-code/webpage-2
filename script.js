@@ -265,3 +265,28 @@ document.getElementById("checkoutBtn")
 // Initial Display
 displayProducts(products);
 updateCart();
+
+// Scroll Reveal Animation
+
+const revealSections = document.querySelectorAll(
+    ".products-section, .about-section, .contact-section, .benefits"
+);
+
+revealSections.forEach(section => {
+    section.classList.add("reveal");
+});
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.15
+});
+
+revealSections.forEach(section => {
+    observer.observe(section);
+});
